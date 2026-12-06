@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЯрГУ — Подготовка менеджеров для реального сектора экономики</title>
+<style>
+  :root{
+    --brand-blue-dark:#0F1E37; --brand-blue:#12325C; --brand-blue-mid:#1F4A80;
+    --brand-blue-light:#3563a8; --brand-blue-soft:#e8f0f9;
+    --brand-red:#d62828; --brand-red-dark:#b01f18; --brand-red-soft:#f7e9ea;
+    --ink:#1c2740; --muted:#5a6a86; --line:#e3e9f2; --paper:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--brand-blue-soft);line-height:1.5}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+picture{display:block;width:100%}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  .top{background:var(--brand-blue);color:#dbe6f2;font-size:13px}
+  .top-inner{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff}
+  .brand .mark{width:38px;height:38px;border-radius:7px;background:linear-gradient(135deg,var(--brand-red),var(--brand-blue-mid));display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:0 0 auto}
+  .brand small{display:block;font-weight:400;font-size:11px;letter-spacing:.05em;color:#9fb4d6;text-transform:uppercase}
+  .top-info{flex:1;min-width:240px;font-size:13px;color:#c3d3ea}
+  .top-contacts{display:flex;gap:18px;align-items:center;font-size:13px;flex-wrap:wrap}
+  .top-contacts span{display:flex;align-items:center;gap:7px}
+  .btn{display:inline-block;background:var(--brand-red);color:#fff;font-weight:600;font-size:15px;padding:12px 24px;border-radius:6px;transition:.2s;cursor:pointer;border:0}
+  .btn:hover{background:var(--brand-red-dark)}
+  .btn-outline{border:1.5px solid #fff;background:transparent}
+  .btn-outline:hover{background:#fff;color:var(--brand-blue)}
+
+  nav{background:var(--brand-blue-mid);position:sticky;top:0;z-index:50}
+  nav .wrap{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:22px;height:64px;flex-wrap:wrap}
+  nav a{color:#dbe6f2;font-size:13.5px;font-weight:500;letter-spacing:.02em;transition:.2s;position:relative}
+  nav a:hover{color:#fff}
+  nav a:hover::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--brand-red)}
+  nav .spacer{flex:1}
+  nav .brand-num{color:#fff;font-weight:700}
+
+  .banner{
+    position:relative;min-height:82vh;
+    display:grid;grid-template-columns:1fr 1fr;
+    background:var(--brand-blue);color:#fff;overflow:hidden;
+    border-top:8px solid var(--brand-red);
+  }
+  .banner-left{position:relative;overflow:hidden;min-height:100%}
+  .banner-left img{width:100%;height:100%;object-fit:cover;display:block}
+  .banner-left::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,
+      rgba(18,50,92,0) 0%,rgba(18,50,92,0) 30%,
+      rgba(18,50,92,.35) 60%,rgba(18,50,92,.85) 88%,
+      var(--brand-blue) 100%);
+    pointer-events:none;
+  }
+  .banner-right{position:relative;z-index:5;display:flex;align-items:center;padding:80px 32px}
+  .banner-content{max-width:560px;width:100%}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--brand-red);color:#ff8a87;
+    font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+    background:rgba(214,40,40,.14);
+  }
+  .banner h1{
+    font-size:clamp(30px,4.2vw,54px);line-height:1.1;font-weight:800;
+    margin-bottom:20px;letter-spacing:-.015em;
+    text-shadow:0 2px 22px rgba(0,0,0,.55);
+  }
+  .banner p{
+    font-size:clamp(16px,1.8vw,20px);max-width:560px;color:#d7e2f0;
+    margin-bottom:32px;text-shadow:0 1px 10px rgba(0,0,0,.5);
+  }
+  .banner-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .banner .values{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    border-top:1px solid rgba(255,255,255,.22);padding-top:26px;
+  }
+  .banner .values div h3{font-size:15px;font-weight:700;margin-bottom:6px}
+  .banner .values div p{font-size:14px;color:#b9c9e0}
+  .stat-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px}
+  .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px 22px;min-width:170px}
+  .stat .n{font-size:32px;font-weight:800;color:#fff;line-height:1.1}
+  .stat .n.red{color:#ff7b76}
+  .stat .t{font-size:13.5px;color:#9fb4d6;margin-top:5px}
+
+  .slide-count{position:absolute;left:24px;bottom:22px;z-index:3;font-size:12px;letter-spacing:.14em;color:#dbe6f2;font-variant-numeric:tabular-nums}
+  .slide-arrows{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;gap:14px;color:#dbe6f2;font-size:16px}
+
+  /* ▼ ПОДЛОЖКА: синий фон, чуть темнее баннера + белое свечение ▼ */
+  .particle-overlay{
+    position:absolute;
+    right:20px;
+    top:20px;
+    width:540px;
+    height:405px;
+    z-index:4;
+    pointer-events:none;
+    border-radius:18px;
+
+    /* Глубокий синий фон, гармонирующий с основным баннером */
+    background: radial-gradient(circle at 50% 45%,
+      rgba(20, 50, 90, 0.70) 0%,      /* Центр чуть светлее */
+      rgba(12, 35, 70, 0.85) 55%,     /* Основной тон, темнее фона */
+      rgba(8, 20, 45, 0.95) 100%);    /* Края темнее для объема */
+
+    /* Яркая белая рамка */
+    border: 1.5px solid rgba(255, 255, 255, 0.70);
+
+    /* Многослойное белое свечение */
+    box-shadow:
+      inset 0 0 40px rgba(255, 255, 255, 0.22),
+      inset 0 0 90px rgba(255, 255, 255, 0.12),
+      inset 0 0 180px rgba(255, 255, 255, 0.06),
+      0 0 40px rgba(255, 255, 255, 0.60),
+      0 0 90px rgba(255, 255, 255, 0.35),
+      0 0 160px rgba(255, 255, 255, 0.18);
+
+    backdrop-filter: blur(6px) saturate(140%);
+    -webkit-backdrop-filter: blur(6px) saturate(140%);
+    overflow:hidden;
+
+    animation: panelGlowWhite 4s ease-in-out infinite;
+  }
+
+  @keyframes panelGlowWhite{
+    0%, 100%{
+      box-shadow:
+        inset 0 0 40px rgba(255, 255, 255, 0.22),
+        inset 0 0 90px rgba(255, 255, 255, 0.12),
+        inset 0 0 180px rgba(255, 255, 255, 0.06),
+        0 0 40px rgba(255, 255, 255, 0.60),
+        0 0 90px rgba(255, 255, 255, 0.35),
+        0 0 160px rgba(255, 255, 255, 0.18);
+    }
+    50%{
+      box-shadow:
+        inset 0 0 55px rgba(255, 255, 255, 0.32),
+        inset 0 0 110px rgba(255, 255, 255, 0.18),
+        inset 0 0 200px rgba(255, 255, 255, 0.10),
+        0 0 55px rgba(255, 255, 255, 0.80),
+        0 0 120px rgba(255, 255, 255, 0.50),
+        0 0 200px rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  section{padding:96px 0}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:56px 48px}
+  .section-head{text-align:center;margin-bottom:44px}
+  .section-head .kicker{display:inline-block;color:var(--brand-red);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+  .section-head h2{font-size:clamp(24px,3.4vw,38px);font-weight:800;letter-spacing:-.01em;color:var(--brand-blue-dark)}
+  .section-head p{color:var(--muted);font-size:16px;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;box-shadow:0 10px 30px rgba(18,50,63,.05)}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(18,50,63,.12);border-color:var(--brand-blue-light)}
+  .card-img{height:280px;position:relative;background:linear-gradient(150deg,var(--brand-blue-light),var(--brand-blue));overflow:hidden}
+  .card-img picture,.card-img img{height:100%}
+  .card-img img{width:100%;height:100%;object-fit:cover}
+  .card-num{position:absolute;top:18px;left:20px;font-size:14px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--brand-red);padding:5px 12px;border-radius:6px;z-index:2}
+  .card-body{padding:32px 32px 36px;display:flex;flex-direction:column;flex:1}
+  .card-body .icon{width:56px;height:56px;border-radius:12px;background:var(--brand-red-soft);border:1px solid #f0cfd1;display:grid;place-items:center;color:var(--brand-red);font-size:26px;margin-bottom:22px}
+  .card-body h3{font-size:20px;font-weight:700;line-height:1.35;color:var(--brand-blue-dark);margin-bottom:14px}
+  .card-body p{font-size:16px;color:var(--muted);flex:1;margin-bottom:24px}
+  .card-link{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--brand-red);margin-top:auto}
+  .card-link:hover{gap:14px;color:var(--brand-red-dark)}
+
+  .two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .two-col h2{font-size:clamp(24px,3vw,36px);font-weight:800;color:var(--brand-blue-dark);line-height:1.2;margin-bottom:18px;letter-spacing:-.01em}
+  .two-col p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .two-col .img-slot{height:380px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#7a9cc9,#2c4a80);border:1px solid var(--line)}
+  .two-col .img-slot img{width:100%;height:100%;object-fit:cover;opacity:.95}
+  .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  .feature-list li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+  .feature-list li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:4px;background:var(--brand-red-soft);border:1px solid #f0cfd1}
+  .feature-list li b{color:var(--brand-blue-dark)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px}
+  .chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--ink);font-weight:500}
+  .chip b{color:var(--brand-red)}
+  .sect{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;transition:.2s}
+  .mini:hover{border-color:var(--brand-blue-light);box-shadow:0 12px 30px rgba(18,50,63,.08)}
+  .mini h3{font-size:15px;font-weight:700;color:var(--brand-blue-dark);margin-bottom:8px}
+  .mini p{font-size:13.5px;color:var(--muted)}
+
+  .qual{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .q-item{text-align:center;padding:22px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);transition:.2s}
+  .q-item:hover{border-color:var(--brand-blue-light)}
+  .q-item .ic{width:52px;height:52px;border-radius:12px;margin:0 auto 14px;display:grid;place-items:center;font-size:22px;background:var(--brand-red-soft);border:1px solid #f0cfd1;color:var(--brand-red)}
+  .q-item h3{font-size:14.5px;font-weight:700;color:var(--brand-blue-dark);margin-bottom:7px}
+  .q-item p{font-size:12.5px;color:var(--muted)}
+
+  .form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .form-wrap h2{margin-bottom:12px}
+  .form-wrap .lead{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--brand-blue-mid);margin-bottom:6px;letter-spacing:.02em}
+  .field input,.field textarea{width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;transition:.2s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--brand-blue-light);box-shadow:0 0 0 3px var(--brand-blue-soft)}
+  .field textarea{min-height:92px;resize:vertical}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+
+  footer{background:var(--brand-blue-dark);color:#c3d3ea;margin-top:48px}
+  .foot{max-width:1240px;margin:0 auto;padding:56px 24px 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot .mark{display:inline-block;width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--brand-red),var(--brand-blue));color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:34px;margin-right:9px;vertical-align:middle}
+  .foot h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:14px;text-transform:uppercase}
+  .foot p{font-size:13.5px;line-height:1.6;color:#b8c9e2}
+  .foot a{display:block;font-size:13.5px;color:#b8c9e2;margin-bottom:9px;transition:.2s}
+  .foot a:hover{color:#fff}
+  .foot .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:44px;grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;padding-top:22px;color:#9fb4d6}
+
+  @media (max-width:980px){
+    .banner{grid-template-columns:1fr;min-height:auto}
+    .banner-left{min-height:46vh}
+    .banner-left::after{
+      background:linear-gradient(180deg,
+        rgba(18,50,92,0) 0%,rgba(18,50,92,0) 55%,
+        rgba(18,50,92,.7) 85%,var(--brand-blue) 100%);
+    }
+    .banner-right{padding:50px 24px}
+    .banner-content{max-width:none}
+    .particle-overlay{width:340px;height:255px;right:12px;top:12px;border-radius:14px}
+    .grid{grid-template-columns:1fr;gap:24px}
+    .card-img{height:240px}
+    .qual{grid-template-columns:repeat(2,1fr)}
+    .sect{grid-template-columns:1fr 1fr}
+    .two-col,.form-wrap{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .feature-list{grid-template-columns:1fr}
+    .banner .values{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:620px){
+    .particle-overlay{display:none}
+    .banner .values{grid-template-columns:1fr}
+    .stat-row{flex-direction:column}
+    .stat{width:100%}
+    .qual{grid-template-columns:1fr}
+    .sect{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr}
+    nav .wrap{height:auto;padding:10px 24px;gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="mark">Я</span><div>ЯрГУ<small>Менеджеры для реального сектора</small></div></div>
+    <div class="top-info">Университетский проект: готовим управленцев, которые считают, автоматизируют и выстраивают процессы на действующем производстве.</div>
+    <div class="top-contacts">
+      <span>г. Ярославль</span>
+      <span>pr@uniyar.ac.ru </span>
+      <a class="btn" href="#contacts">Уточнить вопросы</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#about">О проекте</a>
+    <a href="#napravleniya">Направления</a>
+    <a href="#sectors">Отрасли</a>
+    <a href="#quality">Качество</a>
+    <a href="#contacts">Контакты</a>
+    <div class="spacer"></div>
+    <span class="brand-num">01</span>
+  </div>
+</nav>
+
+<section class="banner">
+  <div class="banner-left">
+    <img src="images/banner.png" alt="Производственная площадка">
+  </div>
+  <div class="banner-right">
+    <div class="banner-content">
+      <span class="badge">Проект ЯрГУ</span>
+      <h1>Готовим менеджеров, которые решают задачи действующего производства</h1>
+      <p>Практика вместо абстракций: ТЭО инвестпроектов, себестоимость, ценообразование, финансовый анализ — на реальных кейсах предприятий.</p>
+      <div class="banner-actions">
+        <a class="btn" href="#napravleniya">Перейти в каталог</a>
+        <a class="btn btn-outline" href="#contacts">Получить консультацию</a>
+      </div>
+      <div class="values">
+        <div><h3>Практика</h3><p>Кейсы с цифрами, а не учебные примеры.</p></div>
+        <div><h3>Расчёт</h3><p>Производительность, затраты, финансовые результаты — на фактах.</p></div>
+        <div><h3>Внедрение</h3><p>Результат, который доходит до цеха и офиса.</p></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="n">4</div><div class="t">Примеры кейсов</div></div>
+        <div class="stat"><div class="n red">100%</div><div class="t">привязка к реальному сектору</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-count">01 / 03</div>
+  <div class="slide-arrows">‹ ‹› ›</div>
+
+  <canvas id="morphParticles" class="particle-overlay" width="800" height="600"></canvas>
+</section>
+
+<section id="napravleniya">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Направления проекта</div>
+      <h2>Подготовка менеджеров для реального сектора экономики</h2>
+      <p>Ищем решения практических задач.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-img"><span class="card-num">01</span><img src="images/card-1.png" alt="ТЭО и оценка эффективности инвестиционных проектов"></div>
+        <div class="card-body">
+          <div class="icon">▲</div>
+          <h3>ТЭО и оценка эффективности инвестиционных проектов</h3>
+          <p>Считаем окупаемость, NPV и IRR, разбираем сценарии запуска нового производства или модернизации действующего — до того, как потрачен первый рубль.</p>
+          <a class="card-link" href="#contacts">Смотреть подробнее →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"><span class="card-num">02</span><img src="images/card-2.png" alt="Автоматизация написания техпроцесса и расчета плановой цеховой себестоимости изделия"></div>
+        <div class="card-body">
+          <div class="icon">⚙</div>
+          <h3>Техпроцесс предприятия и расчет плановой себестоимости изделия</h3>
+          <p>Маршрут от чертежа до цеховой калькуляции: нормы времени, материалы, трудоёмкость — в одном контуре, без ручных таблиц.</p>
+          <a class="card-link" href="#contacts">Смотреть подробнее →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"><span class="card-num">03</span><img src="images/card-3.png" alt="Финансовый анализ и диагностика финансовых рисков"></div>
+        <div class="card-body">
+          <div class="icon">◈</div>
+          <h3>Финансовый анализ и диагностика финансовых рисков</h3>
+          <p>Оценка ликвидности, устойчивости и долговой нагрузки предприятия; раннее выявление очагов риска до того, как они стали убытком.</p>
+          <a class="card-link" href="#contacts">Смотреть подробнее →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"><span class="card-num">04</span><img src="images/card-4.png" alt="Другие задачи построения эффективных бизнес-процессов"></div>
+        <div class="card-body">
+          <div class="icon">◇</div>
+          <h3>Другие задачи построения эффективных бизнес-процессов</h3>
+          <p>Регламенты, KPI, сквозная цепочка от заказа до отгрузки: разбираем конкретный кейс предприятия и собираем работающий процесс.</p>
+          <a class="card-link" href="#contacts">Смотреть подробнее →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="kicker" style="margin-bottom:14px">О проекте</div>
+        <h2>Соединяем университет и производство в одной подготовке</h2>
+        <p>Проект ЯрГУ для предприятий, которым нужны не «менеджеры вообще», а люди, умеющие посчитать инвестпроект, описать техпроцесс, собрать цеховую калькуляцию и увидеть финансовый риск до того, как он стал убытком.</p>
+        <p>Работаем на реальных кейсах: данные предприятия, его номенклатура, его нормы. Результат — расчёт и процесс, которые можно внедрить, а не слайд в презентации.</p>
+        <ul class="feature-list">
+          <li><b>ТЭО</b> — окупаемость, NPV, IRR, сценарии до старта затрат</li>
+          <li><b>Техпроцесс</b> — от чертежа до маршрута и норм времени</li>
+          <li><b>Себестоимость</b> — плановая цеховая калькуляция по факту, не «средняя»</li>
+          <li><b>Фин. анализ</b> — ликвидность, устойчивость, долговая нагрузка</li>
+          <li><b>Бизнес-процессы</b> — регламенты, KPI, цепочка «заказ → отгрузка»</li>
+          <li><b>Команда</b> — преподаватели и практики действующих предприятий</li>
+        </ul>
+      </div>
+      <div class="img-slot"><img src="images/about.png" alt="Занятие на площадке предприятия"></div>
+    </div>
+  </div>
+</section>
+
+<section id="sectors">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Отрасли</div>
+      <h2>Где это работает</h2>
+      <p>Кейсы из ключевых отраслей промышленности региона.</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>01</b> Машиностроение</span>
+      <span class="chip"><b>02</b> Химия и нефтехимия</span>
+      <span class="chip"><b>03</b> Пищевая промышленность</span>
+      <span class="chip"><b>04</b> Металлообработка</span>
+      <span class="chip"><b>05</b> Энергетика</span>
+      <span class="chip"><b>06</b> Приборостроение</span>
+    </div>
+    <div class="sect">
+      <div class="mini"><h3>Запуск новой линии</h3><p>ТЭО и производственный план до закупки оборудования.</p></div>
+      <div class="mini"><h3>Рост себестоимости</h3><p>Калькуляция по техпроцессу: где теряется маржа.</p></div>
+      <div class="mini"><h3>Долговая нагрузка</h3><p>Фин. анализ и стресс-сценарии по кредитам.</p></div>
+      <div class="mini"><h3>Хаос в процессах</h3><p>Регламенты и KPI от заказа до отгрузки.</p></div>
+      <div class="mini"><h3>Дефицит норм</h3><p>Нормы времени и материалы — из фактических данных.</p></div>
+      <div class="mini"><h3>Есть готовый кейс</h3><p>Разберём задачу на занятиях и предложим решение.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quality">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Качество</div>
+      <h2>На чём держится результат</h2>
+      <p>Четыре принципа, которые отличают подготовку от «курса лекций».</p>
+    </div>
+    <div class="qual">
+      <div class="q-item"><div class="ic">▲</div><h3>Данные предприятия</h3><p>Не учебные таблицы — фактические цифры и номенклатура.</p></div>
+      <div class="q-item"><div class="ic">⚙</div><h3>Расчёт, не слайд</h3><p>Результат, который можно апробировать в цехе и офисе.</p></div>
+      <div class="q-item"><div class="ic">◈</div><h3>Проверка практикой</h3><p>Каждый кейс смотрит человек с действующего производства.</p></div>
+      <div class="q-item"><div class="ic">◇</div><h3>Масштабирование</h3><p>Формат распространяется на другие программы подготовки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="container">
+    <div class="panel">
+      <div class="form-wrap">
+        <div>
+          <div class="kicker" style="margin-bottom:14px">Контакты</div>
+          <h2>Контакты для связи</h2>
+          <p class="lead">Оставьте контакт — перезвоним и поделимся опытом.</p>
+          <form>
+            <div class="field"><label>Имя</label><input type="text" placeholder="Как к вам обращаться"></div>
+            <div class="field"><label>Организация</label><input type="text" placeholder="Название организации"></div>
+            <div class="field"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+            <div class="field"><label>E-mail</label><input type="email" placeholder="you@company.ru"></div>
+            <div class="field"><label>Вопрос</label><textarea placeholder="Кратко: как мы внедряем этот проект в вузе"></textarea></div>
+            <div class="check"><input type="checkbox" id="agree"><label for="agree">Согласен на обработку персональных данных</label></div>
+            <button class="btn" type="submit">Отправить запрос</button>
+            <p class="note">Ответ — в течение рабочего дня на указанный e-mail или телефон.</p>
+          </form>
+        </div>
+        <div style="border-left:1px solid var(--line);padding-left:40px">
+          <div class="kicker" style="margin-bottom:14px">Где мы</div>
+          <h2 style="margin-bottom:12px">ЯрГУ · проект «Менеджеры для реального сектора»</h2>
+          <p style="color:var(--muted);font-size:14.5px;margin-bottom:20px">Покажем программу курса, поделимся форматом занятий, подходами к решению кейсов предприятия.</p>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div><div style="font-size:12px;font-weight:700;color:var(--brand-red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Адрес</div><div style="font-size:14px">г. Ярославль, ул. Советская, 14</div></div>
+            <div><div style="font-size:12px;font-weight:700;color:var(--brand-red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Телефон</div><div style="font-size:14px"><a href="tel:+74852000000" style="color:var(--ink)">+7 (4852) 00-00-00</a></div></div>
+            <div><div style="font-size:12px;font-weight:700;color:var(--brand-red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">E-mail</div><div style="font-size:14px"><a href="mailto:pr@uniyar.ac.ru " style="color:var(--ink)">pr@university.ru</a></div></div>
+            <div><div style="font-size:12px;font-weight:700;color:var(--brand-red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Часы</div><div style="font-size:14px">Пн–Пт, 9:00–18:00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div style="margin-bottom:14px"><span class="mark">Я</span><strong style="color:#fff;vertical-align:middle">ЯрГУ · Менеджеры для реального сектора</strong></div>
+      <p>Университетский проект подготовки управленцев для действующих предприятий: от задачи до готового решения по оптимизации бизнес-процессов.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <a href="#about">О проекте</a>
+      <a href="#napravleniya">Направления</a>
+      <a href="#sectors">Отрасли</a>
+      <a href="#quality">Качество</a>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <a href="tel:+74852000000">+7 (4852) 00-00-00</a>
+      <a href="mailto:pr@uniyar.ac.ru ">pr@uniyar.ac.ru </a>
+      <a href="#contacts">г. Ярославль, ул. Советская, 14</a>
+    </div>
+    <div class="bottom">
+      <span>© 2026 ЯрГУ. Все права защищены.</span>
+      <span>Проект «Менеджеры для реального сектора»</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ▼ Движок пикселей: синяя подложка, белое свечение, больше белых пикселей ▼ -->
+<script>
+(function () {
+  const canvas = document.getElementById('morphParticles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  const SCALE = 2;
+  const W = canvas.width;    // 800
+  const H = canvas.height;   // 600
+
+  const PARTICLE_COUNT = 2400;
+  const STEP = 2 * SCALE;
+
+  // ▼ Спрайты: белый → красно-неоновый (#ff3b3b) ▼
+  function makeSprite(rgb) {
+    const size = 64;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+    grad.addColorStop(0,    'rgba(' + rgb + ',1)');
+    grad.addColorStop(0.18, 'rgba(' + rgb + ',0.98)');
+    grad.addColorStop(0.40, 'rgba(' + rgb + ',0.65)');
+    grad.addColorStop(0.65, 'rgba(' + rgb + ',0.18)');
+    grad.addColorStop(1,    'rgba(' + rgb + ',0)');
+    g.fillStyle = grad;
+    g.beginPath();
+    g.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+    g.fill();
+    return c;
+  }
+
+  const SPRITES = [];
+  for (let i = 0; i < 5; i++) {
+    const t = i / 4;
+    const r = 255;
+    const g = Math.round(255 - (255 - 59) * t);
+    const b = Math.round(255 - (255 - 59) * t);
+    SPRITES.push(makeSprite(r + ',' + g + ',' + b));
+  }
+
+  function sampleFromCanvas(drawFn) {
+    const off = document.createElement('canvas');
+    off.width = W;
+    off.height = H;
+    const octx = off.getContext('2d');
+    octx.clearRect(0, 0, W, H);
+    octx.fillStyle = '#fff';
+    drawFn(octx);
+    const data = octx.getImageData(0, 0, W, H).data;
+    const pts = [];
+    for (let y = 0; y < H; y += STEP) {
+      for (let x = 0; x < W; x += STEP) {
+        if (data[(y * W + x) * 4 + 3] > 128) pts.push({ x, y });
+      }
+    }
+    return pts;
+  }
+
+  // Фигура 1: «ЯрГУ»
+  const shapeText = sampleFromCanvas((o) => {
+    o.font = 'bold ' + (118 * SCALE) + 'px "Segoe UI", Arial, sans-serif';
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+    o.fillText('ЯрГУ', W / 2, H / 2);
+  });
+
+  // Фигура 2: Столбчатая диаграмма
+  const shapeChart = sampleFromCanvas((o) => {
+    const bars = [
+      { x:  76, y: 210, w: 40, h: 40  },
+      { x: 128, y: 170, w: 40, h: 80  },
+      { x: 180, y: 130, w: 40, h: 120 },
+      { x: 232, y:  90, w: 40, h: 160 },
+      { x: 284, y:  50, w: 40, h: 200 }
+    ];
+    bars.forEach(b =>
+      o.fillRect(b.x * SCALE, b.y * SCALE, b.w * SCALE, b.h * SCALE)
+    );
+  });
+
+  // Фигура 3: Рубль
+  const shapeRuble = sampleFromCanvas((o) => {
+    o.font = 'bold ' + (220 * SCALE) + 'px "Segoe UI", Arial, sans-serif';
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+    o.fillText('₽', W / 2, H / 2 + 8 * SCALE);
+  });
+
+  function pickTargets(pts, count) {
+    const res = new Array(count);
+    if (!pts.length) {
+      for (let i = 0; i < count; i++) res[i] = { x: W / 2, y: H / 2 };
+      return res;
+    }
+    for (let i = 0; i < count; i++) {
+      res[i] = pts[(Math.random() * pts.length) | 0];
+    }
+    return res;
+  }
+
+  const targetsA = pickTargets(shapeText,  PARTICLE_COUNT);
+  const targetsB = pickTargets(shapeChart, PARTICLE_COUNT);
+  const targetsC = pickTargets(shapeRuble, PARTICLE_COUNT);
+
+  const particles = [];
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const t = Math.pow(Math.random(), 2.5); 
+    const spriteIdx = Math.min(4, Math.round(t * 4));
+    const isColored = t > 0.65; 
+
+    const p = {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: 0, vy: 0,
+      targets: [targetsA[i], targetsB[i], targetsC[i]],
+      spriteIdx,
+      isColored,
+      size: (1.1 + Math.random() * 1.6) / 5 * SCALE,
+      alpha: 0.55 + Math.random() * 0.45,
+      delay: 0,
+      seedX: Math.random() * Math.PI * 2,
+      seedY: Math.random() * Math.PI * 2
+    };
+    particles.push(p);
+  }
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const p = particles[i];
+    const d = Math.hypot(p.x - W / 2, p.y - H / 2) / (W / 2);
+    p.delay = d * 300;
+  }
+
+  const SHAPES   = 3;
+  const HOLD_MS  = 1500;
+  const MORPH_MS = 1200;
+
+  let prevShape = 0;
+  let currShape = 0;
+  let state = 'hold';
+  let stateTime = 0;
+  let lastTime = performance.now();
+
+  const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let canvasRect = canvas.getBoundingClientRect();
+  let mouseClientX = null, mouseClientY = null;
+  let mouseScreenX = null, mouseScreenY = null;
+
+  function updateRect() { canvasRect = canvas.getBoundingClientRect(); }
+
+  function computeMouseCanvasCoords() {
+    if (mouseClientX === null || mouseClientY === null) {
+      mouseScreenX = mouseScreenY = null;
+      return;
+    }
+    const x = mouseClientX - canvasRect.left;
+    const y = mouseClientY - canvasRect.top;
+    if (x >= 0 && x <= canvasRect.width && y >= 0 && y <= canvasRect.height) {
+      mouseScreenX = x * (W / canvasRect.width);
+      mouseScreenY = y * (H / canvasRect.height);
+    } else {
+      mouseScreenX = mouseScreenY = null;
+    }
+  }
+
+  window.addEventListener('pointermove', (e) => {
+    mouseClientX = e.clientX;
+    mouseClientY = e.clientY;
+    computeMouseCanvasCoords();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => { updateRect(); computeMouseCanvasCoords(); }, { passive: true });
+  window.addEventListener('resize', () => { updateRect(); computeMouseCanvasCoords(); });
+  window.addEventListener('blur', () => {
+    mouseClientX = mouseClientY = null;
+    mouseScreenX = mouseScreenY = null;
+  });
+
+  window.addEventListener('pointerdown', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const sx = (e.clientX - r.left) * (W / r.width);
+    const sy = (e.clientY - r.top)  * (H / r.height);
+    if (sx < 0 || sx > W || sy < 0 || sy > H) return;
+
+    const rot  = Math.sin(performance.now() * 0.0004) * 0.035;
+    const cosR = Math.cos(rot), sinR = Math.sin(rot);
+    const cx = W / 2, cy = H / 2;
+    const dx0 = sx - cx, dy0 = sy - cy;
+    const px = cx + cosR * dx0 + sinR * dy0;
+    const py = cy - sinR * dx0 + cosR * dy0;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const dx = p.x - px, dy = p.y - py;
+      const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+      const force = Math.max(0, 1 - dist / (200 * SCALE)) * 14;
+      p.vx += (dx / dist) * force;
+      p.vy += (dy / dist) * force;
+    }
+  });
+
+  const ATTRACTION_STRENGTH = 0.18 * SCALE;
+  const INNER_RADIUS = 45  * SCALE;
+  const OUTER_RADIUS = 220 * SCALE;
+
+  function animate(now) {
+    const dt = Math.min(now - lastTime, 50);
+    lastTime = now;
+    stateTime += dt;
+
+    if (state === 'hold' && stateTime >= HOLD_MS) {
+      state = 'morph';
+      stateTime = 0;
+      prevShape = currShape;
+      currShape = (currShape + 1) % SHAPES;
+    } else if (state === 'morph' && stateTime >= MORPH_MS) {
+      state = 'hold';
+      stateTime = 0;
+    }
+
+    const rot  = Math.sin(now * 0.0004) * 0.035;
+    const cosR = Math.cos(rot), sinR = Math.sin(rot);
+    const cx = W / 2, cy = H / 2;
+
+    let attract = (mouseScreenX !== null && mouseScreenY !== null);
+    let mxP = 0, myP = 0;
+    if (attract) {
+      const dx0 = mouseScreenX - cx, dy0 = mouseScreenY - cy;
+      mxP = cx + cosR * dx0 + sinR * dy0;
+      myP = cy - sinR * dx0 + cosR * dy0;
+    }
+
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.translate(-cx, -cy);
+
+    const tSec = now * 0.001;
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      const localT = Math.min(1, Math.max(0, (stateTime - p.delay) / (MORPH_MS - 300)));
+      const morphT = state === 'morph' ? easeInOut(localT) : 1;
+
+      const tA = p.targets[prevShape];
+      const tB = p.targets[currShape];
+
+      const wobbleX = Math.sin(tSec * 1.2 + p.seedX) * 1.5 * SCALE;
+      const wobbleY = Math.cos(tSec * 1.5 + p.seedY) * 1.5 * SCALE;
+      const tx = lerp(tA.x, tB.x, morphT) + wobbleX;
+      const ty = lerp(tA.y, tB.y, morphT) + wobbleY;
+
+      p.vx += (tx - p.x) * 0.014;
+      p.vy += (ty - p.y) * 0.014;
+
+      if (attract) {
+        const dx = mxP - p.x;
+        const dy = myP - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
+        const nx = dx / dist, ny = dy / dist;
+        if (dist < INNER_RADIUS) {
+          const force = (INNER_RADIUS - dist) / INNER_RADIUS;
+          p.vx -= nx * force * 2.5;
+          p.vy -= ny * force * 2.5;
+        } else if (dist < OUTER_RADIUS) {
+          const pull = ATTRACTION_STRENGTH / (1 + (dist - INNER_RADIUS) / (80 * SCALE));
+          p.vx += nx * pull;
+          p.vy += ny * pull;
+        }
+      }
+
+      p.vx *= 0.86;
+      p.vy *= 0.86;
+      p.x  += p.vx;
+      p.y  += p.vy;
+
+      const spr = SPRITES[p.spriteIdx];
+      const s = p.size * (p.isColored ? 8 : 6);
+      ctx.globalAlpha = p.alpha;
+      ctx.drawImage(spr, p.x - s / 2, p.y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
